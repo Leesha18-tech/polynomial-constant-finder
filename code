@@ -1,0 +1,81 @@
+//Step 1:
+//In the JSON, each root is given like this:
+/*"2": {
+   "base": "2",
+   "value": "111"
+}
+test case 1:
+{
+    "keys": { "n": 4, "k": 3 },
+    "1": { "base": "10", "value": "4" },
+    "2": { "base": "2", "value": "111" },
+    "3": { "base": "10", "value": "12" },
+    "6": { "base": "4", "value": "213" }
+}
+Now decode:
+
+"1": base 10, value 4 → decimal = 4
+
+"2": base 2, value 111 → binary 111 = 7
+
+"3": base 10, value 12 → decimal = 12
+
+"6": base 4, value 213 →39
+
+
+  
+//so decoded roots are
+x=1 → y=4
+x=2 → y=7
+x=3 → y=12
+x=6 → y=39
+
+
+
+
+
+//Step 2
+
+
+#include <stdio.h>
+
+long long lagrange(int x[], long long y[], int k) {
+    long long result = 0;
+    for (int i = 0; i < k; i++) {
+        long long term = y[i];
+        for (int j = 0; j < k; j++) {
+            if (i != j) {
+                term = term * (0 - x[j]) / (x[i] - x[j]);
+            }
+        }
+        result += term;
+    }
+    return result;
+}
+
+int main() {
+    int x1[] = {1, 2, 3};
+    long long y1[] = {4, 7, 12};
+    printf("TestCase 1: c = %lld\n", lagrange(x1, y1, 3));
+
+    int x2[] = {1,2,3,4,5,6,7};
+    long long y2[] = {
+        995085094601491LL,
+        320923294898495900LL,
+        196563650089608567LL,
+        1016509518118225951LL,
+        3711974121218449851LL,
+        10788619898233492461LL,
+        26709394976508342463LL
+    };
+    printf("TestCase 2: c = %lld\n", lagrange(x2, y2, 7));
+    return 0;
+}
+
+
+
+
+//Step 3
+TestCase 1: c = 3
+TestCase 2: c = -6290016743746469796
+
